@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>أساسيات البرمجة</title>
+<meta name="claude:search" content="برنامج تعليمي تفاعلي بالعربي لأساسيات البرمجة. بيشرح تعريف البرمجة وأهميتها ومميزاتها ولغات البرمجة، وفي الآخر اختبار قصير بنتيجة. تصميم بسيط شبيه بمحرر الكود، وبيشتغل على الموبايل.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3f6f4;--card:#fff;--ink:#14231c;--mute:#5a6b62;--acc:#0f8a5f;--acc2:#e8f5ee;--bad:#c0392b;--bad2:#fbeae8;--line:#d9e3dd;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1713;--card:#18231d;--ink:#e8f1ec;--mute:#93a69b;--acc:#3ddc97;--acc2:#16322590;--bad:#ff7b6b;--bad2:#3a1d1a;--line:#27382f}}
+:root[data-theme="dark"]{--bg:#0f1713;--card:#18231d;--ink:#e8f1ec;--mute:#93a69b;--acc:#3ddc97;--acc2:#16322590;--bad:#ff7b6b;--bad2:#3a1d1a;--line:#27382f}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Cairo',system-ui,sans-serif;line-height:1.8}
+.wrap{max-width:640px;margin:0 auto;padding:16px}
+header{padding:28px 4px 8px}
+h1{font-size:2rem;margin:0;font-weight:800}
+header p{color:var(--mute);margin:4px 0 0}
+.code{direction:ltr;text-align:left;font-family:ui-monospace,Menlo,monospace;background:#0f1713;color:#3ddc97;border-radius:10px;padding:12px 14px;margin:12px 0 0;font-size:.95rem;overflow-x:auto}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:12px 0;position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);z-index:5}
+.tab{flex:none;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:20px;padding:4px 14px;font:inherit;font-size:.9rem;cursor:pointer}
+.tab[aria-selected=true]{background:var(--acc);color:#fff;border-color:var(--acc)}
+.tab:focus-visible,button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+section{display:none;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+section.on{display:block}
+h2{margin:0 0 8px;font-size:1.35rem}
+ul{padding-inline-start:20px;margin:8px 0}
+li{margin:6px 0}
+.lang{border-top:1px solid var(--line);padding:10px 0}
+.lang:first-of-type{border-top:0}
+.lang b{color:var(--acc)}
+.nav{display:flex;justify-content:space-between;margin-top:16px;gap:8px}
+.btn{background:var(--acc);color:#fff;border:0;border-radius:10px;padding:8px 18px;font:inherit;font-weight:600;cursor:pointer}
+.btn.alt{background:var(--acc2);color:var(--ink)}
+.q{margin:14px 0}
+.q p{font-weight:600;margin:0 0 6px}
+.opt{display:block;width:100%;text-align:right;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin:6px 0;font:inherit;cursor:pointer}
+.opt.ok{background:var(--acc2);border-color:var(--acc)}
+.opt.no{background:var(--bad2);border-color:var(--bad)}
+.opt:disabled{cursor:default}
+.res{text-align:center;padding:12px 0}
+.score{font-size:2.6rem;font-weight:800;color:var(--acc);margin:0}
+.bar{height:8px;background:var(--line);border-radius:4px;margin:8px 0 14px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--acc);width:0;transition:width .3s}
+@media (prefers-reduced-motion:reduce){.bar i{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<h1>أساسيات البرمجة</h1>
+<p>أربع محطات سريعة وبعدها اختبار.</p>
+<div class="code">print("مرحباً بالعالم")</div>
+</header>
+<div class="tabs" role="tablist" id="tabs"></div>
+
+<section id="s0">
+<h2>إيه هي البرمجة؟</h2>
+<p>البرمجة هي كتابة تعليمات واضحة بلغة يفهمها الكمبيوتر، عشان ينفّذ مهمة معينة خطوة بخطوة.</p>
+<p>الكمبيوتر مش بيفهم لوحده، هو بينفّذ بالظبط اللي بنكتبه له. الناتج هو <b>برنامج</b> أو تطبيق أو موقع.</p>
+<div class="code">if (حرارة &gt; 30) { شغّل_التكييف() }</div>
+<p>يعني البرمجة في الأصل <b>حل مشكلات</b>: بنقسم المشكلة لخطوات صغيرة ونرتبها.</p>
+</section>
+
+<section id="s1">
+<h2>أهمية البرمجة</h2>
+<ul>
+<li>كل حاجة حوالينا شغّالة ببرمجة: الموبايل، السيارة، البنك، المستشفى.</li>
+<li>فرص شغل كتير ومرتبات كويسة في كل دول العالم تقريباً.</li>
+<li>بتخلّي الشغل أسرع وأدق من العمل اليدوي.</li>
+<li>بتخليك تقدر تنفّذ أفكارك بنفسك بدل ما تعتمد على غيرك.</li>
+<li>بتطوّر التفكير المنطقي وحل المشكلات في أي مجال.</li>
+</ul>
+</section>
+
+<section id="s2">
+<h2>مميزات تعلّم البرمجة</h2>
+<ul>
+<li><b>مرونة الشغل:</b> ينفع تشتغل في شركة أو فريلانس أو من البيت.</li>
+<li><b>إبداع:</b> تبني ألعاب وتطبيقات ومواقع من الصفر.</li>
+<li><b>أتمتة:</b> تخلّي الكمبيوتر يعمل المهام المتكررة بدالك.</li>
+<li><b>مجتمع كبير:</b> شروحات ومجتمعات ومصادر مجانية بكثرة.</li>
+<li><b>مهارة قابلة للنقل:</b> لما تتعلم لغة، بتتعلم اللي بعدها أسرع.</li>
+</ul>
+</section>
+
+<section id="s3">
+<h2>لغات البرمجة</h2>
+<p>لغة البرمجة هي الأداة اللي بنكتب بيها التعليمات. كل لغة ليها استخدام:</p>
+<div class="lang"><b>Python:</b> سهلة للمبتدئين، وتُستخدم في الذكاء الاصطناعي وتحليل البيانات.</div>
+<div class="lang"><b>JavaScript:</b> لغة صفحات الويب التفاعلية، وتشتغل في كل متصفح.</div>
+<div class="lang"><b>Java:</b> تطبيقات أندرويد والأنظمة الكبيرة في الشركات.</div>
+<div class="lang"><b>C++:</b> سريعة جداً، وتُستخدم في الألعاب والأنظمة.</div>
+<div class="lang"><b>Swift / Kotlin:</b> تطبيقات آيفون (Swift) وأندرويد (Kotlin).</div>
+<p><b>نصيحة:</b> ابدأ بلغة واحدة، وPython اختيار ممتاز للبداية.</p>
+</section>
+
+<section id="s4">
+<h2>الاختبار</h2>
+<div class="bar"><i id="prog"></i></div>
+<div id="quiz"></div>
+</section>
+
+<div class="nav">
+<button class="btn alt" id="prev">السابق</button>
+<button class="btn" id="next">التالي</button>
+</div>
+</div>
+
+<script>
+var names=["التعريف","الأهمية","المميزات","اللغات","الاختبار"];
+var cur=0;
+var Q=[
+{q:"إيه هي البرمجة؟",o:["رسم تصميمات فقط","كتابة تعليمات يفهمها الكمبيوتر لتنفيذ مهمة","إصلاح أجهزة الكمبيوتر","تسريع الإنترنت"],a:1},
+{q:"الناتج من البرمجة هو:",o:["برنامج أو تطبيق أو موقع","كابل شبكة","شاشة جديدة","لا شيء"],a:0},
+{q:"من أهم فوائد تعلّم البرمجة:",o:["بتقلل الذكاء","بتطوّر التفكير وحل المشكلات","بتمنع استخدام الإنترنت","بتزوّد حجم الذاكرة"],a:1},
+{q:"أي لغة مناسبة جداً للمبتدئين؟",o:["Assembly","C++ فقط","Python","لا توجد"],a:2},
+{q:"أي لغة بتُستخدم في صفحات الويب التفاعلية؟",o:["JavaScript","Swift","SQL فقط","Excel"],a:0},
+{q:"يعني إيه \"أتمتة\" المهام؟",o:["نعملها يدوي أكتر","نخلّي الكمبيوتر ينفّذ المهام المتكررة تلقائياً","نحذفها","نأجّلها"],a:1}
+];
+var ans=[],qi=0,score=0;
+var tabs=document.getElementById("tabs");
+names.forEach(function(n,i){var b=document.createElement("button");b.className="tab";b.setAttribute("role","tab");b.textContent=n;b.onclick=function(){go(i)};tabs.appendChild(b)});
+function go(i){
+cur=i;
+for(var k=0;k<5;k++){document.getElementById("s"+k).classList.toggle("on",k==i);tabs.children[k].setAttribute("aria-selected",k==i)}
+document.getElementById("prev").style.visibility=i==0?"hidden":"visible";
+document.getElementById("next").style.visibility=i==4?"hidden":"visible";
+tabs.children[i].scrollIntoView({inline:"center",block:"nearest"});
+window.scrollTo(0,0);
+if(i==4)showQ();
+}
+function showQ(){
+var box=document.getElementById("quiz");
+document.getElementById("prog").style.width=(qi/Q.length*100)+"%";
+if(qi>=Q.length){
+var pct=Math.round(score/Q.length*100);
+var msg=pct>=80?"ممتاز! فاهم الأساسيات كويس.":pct>=50?"كويس! راجع المحطات اللي غلطت فيها.":"محتاج مراجعة بسيطة، جرّب تاني بعد قراءة الدروس.";
+box.innerHTML='<div class="res"><p class="score">'+score+' / '+Q.length+'</p><p>'+msg+'</p><button class="btn" id="again">إعادة الاختبار</button></div>';
+document.getElementById("again").onclick=function(){qi=0;score=0;showQ()};
+return;
+}
+var q=Q[qi];
+box.innerHTML='<div class="q"><p>سؤال '+(qi+1)+' من '+Q.length+': '+q.q+'</p></div>';
+q.o.forEach(function(t,i){
+var b=document.createElement("button");b.className="opt";b.textContent=t;
+b.onclick=function(){
+var all=box.querySelectorAll(".opt");
+all.forEach(function(x,j){x.disabled=true;if(j==q.a)x.classList.add("ok")});
+if(i==q.a){score++}else{b.classList.add("no")}
+var n=document.createElement("button");n.className="btn";n.style.marginTop="10px";
+n.textContent=qi==Q.length-1?"شوف النتيجة":"السؤال التالي";
+n.onclick=function(){qi++;showQ()};
+box.appendChild(n);
+};
+box.appendChild(b);
+});
+}
+document.getElementById("prev").onclick=function(){go(Math.max(0,cur-1))};
+document.getElementById("next").onclick=function(){go(Math.min(4,cur+1))};
+go(0);
+</script>
+</body>
+</html>
