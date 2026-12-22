@@ -3,164 +3,114 @@
 <head>
 <meta charset="utf-8">
 <title>أساسيات البرمجة</title>
-<meta name="claude:search" content="برنامج تعليمي تفاعلي بالعربي لأساسيات البرمجة. بيشرح تعريف البرمجة وأهميتها ومميزاتها ولغات البرمجة، وفي الآخر اختبار قصير بنتيجة. تصميم بسيط شبيه بمحرر الكود، وبيشتغل على الموبايل.">
+<meta name="claude:search" content="برنامج تعليمي تفاعلي بالعربية لتعلّم أساسيات البرمجة. يبدأ بشاشة ترحيب وتعليمات ثم فهرس بأربعة دروس: الخوارزميات والمتغيرات والشروط والحلقات، لكل درس أهداف وشرح ومثال وتقويم، وينتهي باختبار نهائي ونتيجة. يشبه الكورسات التعليمية القصيرة.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#2a4bd7">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap">
 <style>
-:root{--bg:#f3f6f4;--card:#fff;--ink:#14231c;--mute:#5a6b62;--acc:#0f8a5f;--acc2:#e8f5ee;--bad:#c0392b;--bad2:#fbeae8;--line:#d9e3dd;
-box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1713;--card:#18231d;--ink:#e8f1ec;--mute:#93a69b;--acc:#3ddc97;--acc2:#16322590;--bad:#ff7b6b;--bad2:#3a1d1a;--line:#27382f}}
-:root[data-theme="dark"]{--bg:#0f1713;--card:#18231d;--ink:#e8f1ec;--mute:#93a69b;--acc:#3ddc97;--acc2:#16322590;--bad:#ff7b6b;--bad2:#3a1d1a;--line:#27382f}
-html{scroll-padding-top:env(safe-area-inset-top,0px)}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:'Cairo',system-ui,sans-serif;line-height:1.8}
-.wrap{max-width:640px;margin:0 auto;padding:16px}
-header{padding:28px 4px 8px}
-h1{font-size:2rem;margin:0;font-weight:800}
-header p{color:var(--mute);margin:4px 0 0}
-.code{direction:ltr;text-align:left;font-family:ui-monospace,Menlo,monospace;background:#0f1713;color:#3ddc97;border-radius:10px;padding:12px 14px;margin:12px 0 0;font-size:.95rem;overflow-x:auto}
-.tabs{display:flex;gap:6px;overflow-x:auto;padding:12px 0;position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);z-index:5}
-.tab{flex:none;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:20px;padding:4px 14px;font:inherit;font-size:.9rem;cursor:pointer}
-.tab[aria-selected=true]{background:var(--acc);color:#fff;border-color:var(--acc)}
-.tab:focus-visible,button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
-section{display:none;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
-section.on{display:block}
-h2{margin:0 0 8px;font-size:1.35rem}
-ul{padding-inline-start:20px;margin:8px 0}
-li{margin:6px 0}
-.lang{border-top:1px solid var(--line);padding:10px 0}
-.lang:first-of-type{border-top:0}
-.lang b{color:var(--acc)}
-.nav{display:flex;justify-content:space-between;margin-top:16px;gap:8px}
-.btn{background:var(--acc);color:#fff;border:0;border-radius:10px;padding:8px 18px;font:inherit;font-weight:600;cursor:pointer}
-.btn.alt{background:var(--acc2);color:var(--ink)}
-.q{margin:14px 0}
-.q p{font-weight:600;margin:0 0 6px}
-.opt{display:block;width:100%;text-align:right;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin:6px 0;font:inherit;cursor:pointer}
-.opt.ok{background:var(--acc2);border-color:var(--acc)}
-.opt.no{background:var(--bad2);border-color:var(--bad)}
-.opt:disabled{cursor:default}
-.res{text-align:center;padding:12px 0}
-.score{font-size:2.6rem;font-weight:800;color:var(--acc);margin:0}
-.bar{height:8px;background:var(--line);border-radius:4px;margin:8px 0 14px;overflow:hidden}
-.bar i{display:block;height:100%;background:var(--acc);width:0;transition:width .3s}
-@media (prefers-reduced-motion:reduce){.bar i{transition:none}}
+:root{--bg:#f3f5fb;--card:#fff;--ink:#16213e;--mute:#5d6785;--line:#d9dfef;--main:#2a4bd7;--ok:#16967a;--okbg:#dff5ee;--bad:#c93c4a;--badbg:#fbe4e6;--sun:#f5b73b;--code:#101a33;--codeink:#d8e3ff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1528;--card:#18213b;--ink:#eaeefc;--mute:#9aa6cc;--line:#2b3658;--main:#7b95ff;--ok:#4fd1b0;--okbg:#12362f;--bad:#ff7b88;--badbg:#3d1d25;--code:#0a1020}}
+:root[data-theme="dark"]{--bg:#0f1528;--card:#18213b;--ink:#eaeefc;--mute:#9aa6cc;--line:#2b3658;--main:#7b95ff;--ok:#4fd1b0;--okbg:#12362f;--bad:#ff7b88;--badbg:#3d1d25;--code:#0a1020}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.8 Cairo,Tahoma,system-ui,sans-serif;min-height:100vh}
+main{max-width:640px;margin:0 auto;padding:20px 18px 48px}
+h1,h2,h3{line-height:1.4;margin:0 0 12px}h1{font-size:2.1rem;font-weight:800}h2{font-size:1.4rem;font-weight:800}h3{font-size:1.05rem;font-weight:600;color:var(--mute)}
+p{margin:0 0 14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin-bottom:16px}
+button{font:600 1rem Cairo,Tahoma,sans-serif;cursor:pointer;border:0;border-radius:12px;padding:12px 22px;background:var(--main);color:#fff}
+button.ghost{background:transparent;color:var(--main);border:1.5px solid var(--main)}
+button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+button[disabled]{opacity:.45;cursor:not-allowed}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.hero{text-align:center;padding:48px 8px 8px}
+.logo{font:800 3.4rem/1 monospace;direction:ltr;color:var(--main);margin-bottom:18px;letter-spacing:-2px}
+.logo b{color:var(--sun)}
+.goals{list-style:none;padding:0;margin:0}.goals li{padding:10px 0 10px 0;border-bottom:1px solid var(--line);display:flex;gap:10px}.goals li:last-child{border:0}
+.goals li:before{content:"◎";color:var(--ok)}
+.menu{display:grid;gap:12px}
+.lesson{display:flex;gap:14px;align-items:center;text-align:start;width:100%;background:var(--card);color:var(--ink);border:1px solid var(--line);padding:16px}
+.lesson .n{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--bg);font-weight:800;color:var(--main);border:2px solid var(--main)}
+.lesson.done .n{background:var(--ok);border-color:var(--ok);color:#fff}
+.lesson small{display:block;color:var(--mute);font-weight:400}
+.bar{height:8px;background:var(--line);border-radius:8px;overflow:hidden;margin:6px 0 18px}.bar i{display:block;height:100%;background:var(--ok);transition:width .3s}
+.tabs{display:flex;gap:6px;margin-bottom:16px}.tabs span{flex:1;text-align:center;font-size:.85rem;padding:6px 2px;border-bottom:3px solid var(--line);color:var(--mute)}.tabs .on{border-color:var(--main);color:var(--main);font-weight:600}.tabs .past{border-color:var(--ok)}
+pre{direction:ltr;text-align:left;background:var(--code);color:var(--codeink);padding:16px;border-radius:12px;overflow-x:auto;font:400 .95rem/1.7 ui-monospace,Menlo,Consolas,monospace;margin:0 0 14px}
+.opt{display:block;width:100%;text-align:start;background:var(--card);color:var(--ink);border:1.5px solid var(--line);margin-bottom:10px;padding:14px 16px;font-weight:400}
+.opt.ok{background:var(--okbg);border-color:var(--ok)}.opt.no{background:var(--badbg);border-color:var(--bad)}
+.fb{padding:12px 14px;border-radius:12px;margin:4px 0 14px}.fb.ok{background:var(--okbg)}.fb.no{background:var(--badbg)}
+.score{font:800 4rem/1.2 Cairo;color:var(--main);text-align:center}
+.steps{counter-reset:s;padding:0;list-style:none;margin:0 0 14px}.steps li{counter-increment:s;display:flex;gap:10px;padding:4px 0}.steps li:before{content:counter(s);flex:none;width:28px;height:28px;border-radius:50%;background:var(--sun);color:#16213e;font-weight:800;text-align:center;line-height:28px;font-size:.9rem}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.link{background:none;color:var(--mute);padding:6px 0;font-weight:400}
 </style>
 </head>
 <body>
-<div class="wrap">
-<header>
-<h1>أساسيات البرمجة</h1>
-<p>أربع محطات سريعة وبعدها اختبار.</p>
-<div class="code">print("مرحباً بالعالم")</div>
-</header>
-<div class="tabs" role="tablist" id="tabs"></div>
-
-<section id="s0">
-<h2>إيه هي البرمجة؟</h2>
-<p>البرمجة هي كتابة تعليمات واضحة بلغة يفهمها الكمبيوتر، عشان ينفّذ مهمة معينة خطوة بخطوة.</p>
-<p>الكمبيوتر مش بيفهم لوحده، هو بينفّذ بالظبط اللي بنكتبه له. الناتج هو <b>برنامج</b> أو تطبيق أو موقع.</p>
-<div class="code">if (حرارة &gt; 30) { شغّل_التكييف() }</div>
-<p>يعني البرمجة في الأصل <b>حل مشكلات</b>: بنقسم المشكلة لخطوات صغيرة ونرتبها.</p>
-</section>
-
-<section id="s1">
-<h2>أهمية البرمجة</h2>
-<ul>
-<li>كل حاجة حوالينا شغّالة ببرمجة: الموبايل، السيارة، البنك، المستشفى.</li>
-<li>فرص شغل كتير ومرتبات كويسة في كل دول العالم تقريباً.</li>
-<li>بتخلّي الشغل أسرع وأدق من العمل اليدوي.</li>
-<li>بتخليك تقدر تنفّذ أفكارك بنفسك بدل ما تعتمد على غيرك.</li>
-<li>بتطوّر التفكير المنطقي وحل المشكلات في أي مجال.</li>
-</ul>
-</section>
-
-<section id="s2">
-<h2>مميزات تعلّم البرمجة</h2>
-<ul>
-<li><b>مرونة الشغل:</b> ينفع تشتغل في شركة أو فريلانس أو من البيت.</li>
-<li><b>إبداع:</b> تبني ألعاب وتطبيقات ومواقع من الصفر.</li>
-<li><b>أتمتة:</b> تخلّي الكمبيوتر يعمل المهام المتكررة بدالك.</li>
-<li><b>مجتمع كبير:</b> شروحات ومجتمعات ومصادر مجانية بكثرة.</li>
-<li><b>مهارة قابلة للنقل:</b> لما تتعلم لغة، بتتعلم اللي بعدها أسرع.</li>
-</ul>
-</section>
-
-<section id="s3">
-<h2>لغات البرمجة</h2>
-<p>لغة البرمجة هي الأداة اللي بنكتب بيها التعليمات. كل لغة ليها استخدام:</p>
-<div class="lang"><b>Python:</b> سهلة للمبتدئين، وتُستخدم في الذكاء الاصطناعي وتحليل البيانات.</div>
-<div class="lang"><b>JavaScript:</b> لغة صفحات الويب التفاعلية، وتشتغل في كل متصفح.</div>
-<div class="lang"><b>Java:</b> تطبيقات أندرويد والأنظمة الكبيرة في الشركات.</div>
-<div class="lang"><b>C++:</b> سريعة جداً، وتُستخدم في الألعاب والأنظمة.</div>
-<div class="lang"><b>Swift / Kotlin:</b> تطبيقات آيفون (Swift) وأندرويد (Kotlin).</div>
-<p><b>نصيحة:</b> ابدأ بلغة واحدة، وPython اختيار ممتاز للبداية.</p>
-</section>
-
-<section id="s4">
-<h2>الاختبار</h2>
-<div class="bar"><i id="prog"></i></div>
-<div id="quiz"></div>
-</section>
-
-<div class="nav">
-<button class="btn alt" id="prev">السابق</button>
-<button class="btn" id="next">التالي</button>
-</div>
-</div>
-
+<main id="app"></main>
 <script>
-var names=["التعريف","الأهمية","المميزات","اللغات","الاختبار"];
-var cur=0;
-var Q=[
-{q:"إيه هي البرمجة؟",o:["رسم تصميمات فقط","كتابة تعليمات يفهمها الكمبيوتر لتنفيذ مهمة","إصلاح أجهزة الكمبيوتر","تسريع الإنترنت"],a:1},
-{q:"الناتج من البرمجة هو:",o:["برنامج أو تطبيق أو موقع","كابل شبكة","شاشة جديدة","لا شيء"],a:0},
-{q:"من أهم فوائد تعلّم البرمجة:",o:["بتقلل الذكاء","بتطوّر التفكير وحل المشكلات","بتمنع استخدام الإنترنت","بتزوّد حجم الذاكرة"],a:1},
-{q:"أي لغة مناسبة جداً للمبتدئين؟",o:["Assembly","C++ فقط","Python","لا توجد"],a:2},
-{q:"أي لغة بتُستخدم في صفحات الويب التفاعلية؟",o:["JavaScript","Swift","SQL فقط","Excel"],a:0},
-{q:"يعني إيه \"أتمتة\" المهام؟",o:["نعملها يدوي أكتر","نخلّي الكمبيوتر ينفّذ المهام المتكررة تلقائياً","نحذفها","نأجّلها"],a:1}
+var LESSONS=[
+{t:"ما هي البرمجة؟",s:"الخوارزميات وخطوات الحل",
+ goals:["تعرف ما هي البرمجة","تفهم معنى الخوارزمية","ترتّب خطوات حل مشكلة بسيطة"],
+ explain:["البرمجة هي كتابة تعليمات واضحة ليُنفّذها الحاسوب خطوة بخطوة.","الحاسوب سريع جدًا لكنه لا يخمّن ما تقصده، بل يفعل بالضبط ما كُتب له.","الخوارزمية هي ترتيب خطوات حل مشكلة، وتسبق كتابة الكود دائمًا."],
+ exSteps:["املأ الغلاية بالماء","شغّل الغلاية وانتظر الغليان","ضع كيس الشاي في الكوب","صبّ الماء الساخن","انتظر ثلاث دقائق"],exNote:"هذه خوارزمية لصنع الشاي. لو تبدّل ترتيب الخطوات لفسدت النتيجة.",
+ quiz:[["الخوارزمية هي…",["ترتيب خطوات لحل مشكلة","نوع من الحواسيب","لغة برمجة"],"الخوارزمية خطة خطوات، وليست جهازًا ولا لغة."],["ماذا يفعل الحاسوب بالتعليمات؟",["ينفّذها كما كُتبت بالضبط","يخمّن ما تقصده","يتجاهل الأخطاء"],"الحاسوب لا يخمّن، فكن دقيقًا في التعليمات."]]},
+{t:"المتغيرات",s:"صناديق تحفظ القيم",
+ goals:["تفهم فكرة المتغير","تنشئ متغيرًا وتعطيه قيمة","تغيّر قيمة المتغير"],
+ explain:["المتغير صندوق له اسم يحفظ قيمة، مثل رقم أو نص.","تنشئ المتغير بكتابة اسمه ثم علامة = ثم القيمة.","يمكنك تغيير القيمة لاحقًا، فالصندوق يحتفظ بآخر قيمة وضعتها."],
+ code:'name = "سارة"\nage = 12\nage = age + 1\nprint(age)   # 13',exNote:"بدأ age بقيمة 12، ثم أضفنا 1 فصارت 13.",
+ quiz:[["age = 5 ثم age = age + 2. كم قيمة age الآن؟",["7","5","2"],"5 + 2 = 7، والمتغير يحفظ الناتج الجديد."],["المتغير يشبه…",["صندوقًا عليه اسم يحفظ قيمة","زرًّا يطفئ الجهاز","شاشة عرض"],"الاسم هو العنوان، والقيمة هي المحتوى."]]},
+{t:"الشروط",s:"اتخاذ القرار بـ if و else",
+ goals:["تفهم معنى الشرط","تكتب if و else","تتوقع ناتج كود فيه شرط"],
+ explain:["الشرط يجعل البرنامج يختار بين طريقين.","if معناها: إذا تحقّق الشرط نفّذ هذا الأمر.","else معناها: وإلا نفّذ الأمر البديل."],
+ code:'temp = 35\nif temp > 30:\n    print("الجو حار")\nelse:\n    print("الجو معتدل")',exNote:"35 أكبر من 30، فتحقق الشرط وطُبعت جملة «الجو حار».",
+ quiz:[["متى يُنفَّذ الجزء else؟",["عندما لا يتحقق الشرط","دائمًا","عندما يتحقق الشرط"],"else هو الطريق البديل عند فشل الشرط."],["لو كانت temp = 20 في المثال، ماذا يُطبع؟",["الجو معتدل","الجو حار","لا شيء"],"20 ليست أكبر من 30، فينفَّذ else."]]},
+{t:"الحلقات",s:"تكرار الأوامر بـ for",
+ goals:["تفهم فائدة التكرار","تكتب حلقة for بسيطة","تعرف كم مرة ستعمل الحلقة"],
+ explain:["الحلقة تكرّر أمرًا عدة مرات دون أن تكتبه كل مرة.","range(3) تعني أن الحلقة تعمل ثلاث مرات.","المتغير i يحمل رقم الدورة الحالية: يبدأ من 0."],
+ code:'for i in range(3):\n    print("مرحبا", i)\n# مرحبا 0\n# مرحبا 1\n# مرحبا 2',exNote:"سطر واحد للأمر عمل ثلاث مرات.",
+ quiz:[["نستخدم الحلقة من أجل…",["تكرار أمر عدة مرات","حفظ قيمة باسم","الاختيار بين طريقين"],"التكرار هو وظيفة الحلقة."],["for i in range(5): print(i) — كم مرة تطبع؟",["5 مرات","4 مرات","مرة واحدة"],"range(5) يعني خمس دورات: 0 و1 و2 و3 و4."]]}
 ];
-var ans=[],qi=0,score=0;
-var tabs=document.getElementById("tabs");
-names.forEach(function(n,i){var b=document.createElement("button");b.className="tab";b.setAttribute("role","tab");b.textContent=n;b.onclick=function(){go(i)};tabs.appendChild(b)});
-function go(i){
-cur=i;
-for(var k=0;k<5;k++){document.getElementById("s"+k).classList.toggle("on",k==i);tabs.children[k].setAttribute("aria-selected",k==i)}
-document.getElementById("prev").style.visibility=i==0?"hidden":"visible";
-document.getElementById("next").style.visibility=i==4?"hidden":"visible";
-tabs.children[i].scrollIntoView({inline:"center",block:"nearest"});
-window.scrollTo(0,0);
-if(i==4)showQ();
-}
-function showQ(){
-var box=document.getElementById("quiz");
-document.getElementById("prog").style.width=(qi/Q.length*100)+"%";
-if(qi>=Q.length){
-var pct=Math.round(score/Q.length*100);
-var msg=pct>=80?"ممتاز! فاهم الأساسيات كويس.":pct>=50?"كويس! راجع المحطات اللي غلطت فيها.":"محتاج مراجعة بسيطة، جرّب تاني بعد قراءة الدروس.";
-box.innerHTML='<div class="res"><p class="score">'+score+' / '+Q.length+'</p><p>'+msg+'</p><button class="btn" id="again">إعادة الاختبار</button></div>';
-document.getElementById("again").onclick=function(){qi=0;score=0;showQ()};
-return;
-}
-var q=Q[qi];
-box.innerHTML='<div class="q"><p>سؤال '+(qi+1)+' من '+Q.length+': '+q.q+'</p></div>';
-q.o.forEach(function(t,i){
-var b=document.createElement("button");b.className="opt";b.textContent=t;
-b.onclick=function(){
-var all=box.querySelectorAll(".opt");
-all.forEach(function(x,j){x.disabled=true;if(j==q.a)x.classList.add("ok")});
-if(i==q.a){score++}else{b.classList.add("no")}
-var n=document.createElement("button");n.className="btn";n.style.marginTop="10px";
-n.textContent=qi==Q.length-1?"شوف النتيجة":"السؤال التالي";
-n.onclick=function(){qi++;showQ()};
-box.appendChild(n);
-};
-box.appendChild(b);
-});
-}
-document.getElementById("prev").onclick=function(){go(Math.max(0,cur-1))};
-document.getElementById("next").onclick=function(){go(Math.min(4,cur+1))};
-go(0);
+var FINAL=[["ما الذي نكتبه غالبًا قبل الكود؟",["الخوارزمية (خطوات الحل)","اسم الملف فقط","ألوان الشاشة"],"التفكير في الخطوات أولًا يوفّر الأخطاء."],
+["x = 3 ثم x = x * 2. كم قيمة x؟",["6","3","5"],"3 × 2 = 6."],
+["age = 15. if age >= 18: print('بالغ') else: print('قاصر'). ماذا يُطبع؟",["قاصر","بالغ","خطأ"],"15 أقل من 18، فينفّذ else."],
+["لطباعة كلمة 10 مرات، الأفضل أن نستخدم…",["حلقة for","عشرة أسطر مكتوبة يدويًا","شرط if"],"الحلقة تختصر التكرار في سطرين."]];
+var st={screen:"start",done:[false,false,false,false],li:0,tab:0,qi:0,sc:0,picked:null,fi:0,fs:0,fq:[]};
+var app=document.getElementById("app");
+function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}
+function go(s){st.screen=s;render();window.scrollTo(0,0)}
+function shuffle(q){var o=q[1].map(function(t,i){return{t:t,c:i===0}});for(var i=o.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var x=o[i];o[i]=o[j];o[j]=x}return{q:q[0],o:o,e:q[2]}}
+function opts(item,onpick){return item.o.map(function(o,i){var cls="opt";if(st.picked!==null){if(o.c)cls+=" ok";else if(st.picked===i)cls+=" no"}return '<button class="'+cls+'" data-i="'+i+'"'+(st.picked!==null?" disabled":"")+'>'+esc(o.t)+'</button>'}).join("")}
+function fb(item){if(st.picked===null)return"";var ok=item.o[st.picked].c;return '<div class="fb '+(ok?"ok":"no")+'"><b>'+(ok?"إجابة صحيحة. ":"ليست الإجابة الصحيحة. ")+'</b>'+item.e+'</div>'}
+function render(){var h="",L=LESSONS[st.li];
+if(st.screen==="start"){h='<div class="hero"><div class="logo">&lt;<b>/</b>&gt;</div><h1>أساسيات البرمجة</h1><p>أربعة دروس قصيرة تأخذك من الفكرة إلى أول كود، ثم اختبار نهائي يقيس ما تعلمته.</p><button id="go">ابدأ التعلم</button></div>'}
+else if(st.screen==="intro"){h='<h2>قبل أن نبدأ</h2><div class="card"><h3>كيف يعمل البرنامج</h3><p>كل درس فيه أربع محطات: الأهداف، ثم الشرح، ثم مثال، ثم تقويم قصير. أنهِ الدروس الأربعة لتفتح الاختبار النهائي.</p></div><div class="card"><h3>الأهداف العامة</h3><ul class="goals"><li>تفهم كيف يفكر الحاسوب</li><li>تكتب أوامر بسيطة بلغة بايثون</li><li>تستخدم المتغيرات والشروط والحلقات</li></ul></div><button id="go">عرض الدروس</button>'}
+else if(st.screen==="menu"){var n=st.done.filter(Boolean).length;h='<h2>الفهرس</h2><div class="bar"><i style="width:'+n*25+'%"></i></div><div class="menu">'+LESSONS.map(function(l,i){return '<button class="lesson'+(st.done[i]?" done":"")+'" data-l="'+i+'"><span class="n">'+(st.done[i]?"✓":(i+1))+'</span><span><b>'+l.t+'</b><small>'+l.s+'</small></span></button>'}).join("")+'</div><p></p><button id="fin"'+(n<4?" disabled":"")+'>الاختبار النهائي</button>'+(n<4?'<p style="color:var(--mute);font-size:.9rem;margin-top:8px">يُفتح الاختبار بعد إنهاء الدروس الأربعة.</p>':"")}
+else if(st.screen==="lesson"){var tabs=["الأهداف","الشرح","مثال","تقويم"];
+h='<div class="top"><h2>'+(st.li+1)+". "+L.t+'</h2><button class="link" id="back">الفهرس</button></div><div class="tabs">'+tabs.map(function(t,i){return '<span class="'+(i===st.tab?"on":i<st.tab?"past":"")+'">'+t+'</span>'}).join("")+'</div>';
+if(st.tab===0)h+='<div class="card"><h3>بعد هذا الدرس ستستطيع أن</h3><ul class="goals">'+L.goals.map(function(g){return"<li>"+g+"</li>"}).join("")+'</ul></div><button id="nx">اقرأ الشرح</button>';
+if(st.tab===1)h+='<div class="card">'+L.explain.map(function(p){return"<p>"+p+"</p>"}).join("")+'</div><button id="nx">شاهد مثالًا</button>';
+if(st.tab===2){h+='<div class="card">'+(L.exSteps?'<ol class="steps">'+L.exSteps.map(function(s){return"<li>"+s+"</li>"}).join("")+"</ol>":'<pre>'+esc(L.code)+'</pre>')+'<p style="margin:0">'+L.exNote+'</p></div><button id="nx">ابدأ التقويم</button>'}
+if(st.tab===3){var it=st.cur;h+='<div class="card"><h3>سؤال '+(st.qi+1)+' من 2</h3><p><b>'+esc(it.q)+'</b></p>'+opts(it)+fb(it)+(st.picked!==null?'<button id="nq">'+(st.qi<1?"السؤال التالي":"إنهاء الدرس")+'</button>':"")+'</div>'}}
+else if(st.screen==="exam"){var it=st.cur;h='<h2>الاختبار النهائي</h2><div class="bar"><i style="width:'+st.fi*25+'%"></i></div><div class="card"><h3>سؤال '+(st.fi+1)+' من 4</h3><p><b>'+esc(it.q)+'</b></p>'+opts(it)+fb(it)+(st.picked!==null?'<button id="nq">'+(st.fi<3?"السؤال التالي":"اعرض النتيجة")+'</button>':"")+'</div>'}
+else if(st.screen==="result"){var p=st.fs*25,msg=p===100?"أحسنت. فهمت الأساسيات كلها.":p>=75?"نتيجة جيدة جدًا. راجع السؤال الذي أخطأت فيه.":p>=50?"بداية جيدة. أعد قراءة الدروس ثم جرّب مرة أخرى.":"لا بأس. أعد الدروس بهدوء ثم حاول من جديد.";
+h='<div class="hero"><h2>نتيجتك</h2><div class="score">'+p+'%</div><p>أجبت صحيحًا عن '+st.fs+' من 4 أسئلة.</p><p>'+msg+'</p><div class="row" style="justify-content:center"><button id="again">أعد الاختبار</button><button class="ghost" id="menu">الفهرس</button></div></div>'}
+app.innerHTML=h;bind()}
+function bind(){var $=function(i){return document.getElementById(i)};
+if($("go"))$("go").onclick=function(){go(st.screen==="start"?"intro":"menu")};
+if($("fin"))$("fin").onclick=function(){st.fi=0;st.fs=0;st.picked=null;st.fq=FINAL.slice().map(shuffle);st.cur=st.fq[0];go("exam")};
+if($("menu"))$("menu").onclick=function(){go("menu")};
+if($("again"))$("again").onclick=function(){$("fin")?0:0;st.fi=0;st.fs=0;st.picked=null;st.fq=FINAL.map(shuffle);st.cur=st.fq[0];go("exam")};
+if($("back"))$("back").onclick=function(){go("menu")};
+if($("nx"))$("nx").onclick=function(){st.tab++;if(st.tab===3){st.qi=0;st.picked=null;st.cur=shuffle(LESSONS[st.li].quiz[0])}render();window.scrollTo(0,0)};
+document.querySelectorAll("[data-l]").forEach(function(b){b.onclick=function(){st.li=+b.dataset.l;st.tab=0;go("lesson")}});
+document.querySelectorAll(".opt").forEach(function(b){b.onclick=function(){st.picked=+b.dataset.i;if(st.screen==="exam"&&st.cur.o[st.picked].c)st.fs++;render()}});
+if($("nq"))$("nq").onclick=function(){st.picked=null;
+if(st.screen==="exam"){st.fi++;if(st.fi>3){go("result");return}st.cur=st.fq[st.fi];render();return}
+st.qi++;if(st.qi>1){st.done[st.li]=true;go("menu");return}st.cur=shuffle(LESSONS[st.li].quiz[1]);render()}}
+render();
+if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})})}
 </script>
 </body>
 </html>
